@@ -10,7 +10,6 @@ npm test                  # vitest (tout doit rester vert)
 npm run typecheck         # tsc --noEmit
 npm run build             # typecheck + vite build
 npm run arreter           # arrête le Bureau
-npm run claque-installer  # l'app « Max Oreille » : 3 claquements = Max s'allume (on par défaut ; « claque »: { « actif »: false } dans bureau.config.json pour couper)
 npm run voix-xtts         # la voix XTTS ; npm run voix-reference -- extrait.mp3 : voix française de référence
 npm run ia-locale         # IA locale (LM Studio / Ollama) ; npm run compagnon : Tokyo, le second assistant
 ```
@@ -47,7 +46,7 @@ Avant de pousser : `npm run typecheck && npm test`. Une page cassée ne se voit 
 
 - Tuer le serveur de démo : `kill $(pgrep -f "tsx server/index")` dans une commande **à part** (un `pkill -f` dans une commande composée tue le shell).
 - Les animations (œil, intro) doivent rester fluides : pas de flou ni de gros calculs à chaque image ; préparer dans des toiles à part.
-- Le micro d'un programme lancé en arrière-plan reçoit du silence sous macOS : c'est pour ça que les claquements passent par une app (`scripts/claque-app.sh`).
+- Les claquements de mains ont été retirés (ils se déclenchaient tout seuls) : ne les remets pas sans que Johan le demande. `npm run claque-desinstaller` enlève l'ancienne app « Max Oreille » d'un Mac.
 
 ## Git
 

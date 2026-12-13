@@ -23,11 +23,7 @@
     "voix-reference": "tsx server/voix-reference.ts",
     "ia-locale": "tsx server/ia-locale.ts",
     "musique": "tsx server/changer-musique.ts",
-    "claque": "tsx server/claque.ts",
-    "claque-installer": "bash scripts/claque-app.sh installer",
-    "claque-diagnostic": "tsx server/claque-diagnostic.ts",
-    "claque-statut": "bash scripts/claque-app.sh statut",
-    "claque-desinstaller": "bash scripts/claque-app.sh desinstaller",
+    "claque-desinstaller": "bash scripts/retirer-claquements.sh",
     "compagnon": "node scripts/verifier-modules.mjs && vite build --logLevel warn && tsx server/compagnon/index.ts",
     "appel": "tsx server/appel-essai.ts"
   },

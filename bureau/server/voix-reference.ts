@@ -49,7 +49,7 @@ async function main() {
   await x.synthetiser("Bonsoir. Ici Max. Tous les systèmes sont en ligne. Ta quête du jour t'attend : trois blocs, et on y va.", f);
   x.arreter();
   await executer("afplay", [f]).catch(() => {});
-  console.log("✔ C'est sa voix maintenant. Relance Max : npm run arreter, puis rouvre-le (claque trois fois, ou Siri).");
+  console.log("✔ C'est sa voix maintenant. Relance Max : npm run arreter, puis rouvre-le (npm start, ou Siri).");
 }
 
 main().catch((e) => {
