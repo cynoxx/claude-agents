@@ -166,7 +166,7 @@ describe("Reveil sur le Mac", () => {
   let tel: FauxAppelleur;
   let r: Reveil;
   let sonneries: { essai: number; test: boolean }[];
-  const creer = (mode: "mac" | "les-deux", o: Partial<ConstructorParameters<typeof Reveil>[0]> = {}) => {
+  const creer = (mode: "aucun" | "mac" | "les-deux", o: Partial<ConstructorParameters<typeof Reveil>[0]> = {}) => {
     const rv = new Reveil({
       dossierDonnees: d,
       telephone: mode === "les-deux" ? "+33612345678" : null,
@@ -193,6 +193,14 @@ describe("Reveil sur le Mac", () => {
   afterEach(() => {
     r.fermer();
     vi.useRealTimers();
+  });
+
+  it("coupé (le réglage par défaut) : ne sonne jamais et n'affiche pas de prochain réveil", async () => {
+    r = creer("aucun");
+    expect(r.vue()).toMatchObject({ configure: false, mode: "aucun", prochain: null });
+    r.demarrer();
+    await vi.advanceTimersByTimeAsync(10 * 60_000);
+    expect(sonneries).toEqual([]);
   });
 
   it("est prêt sans Twilio, sonne toutes les 2 minutes, puis abandonne", async () => {

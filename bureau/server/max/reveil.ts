@@ -51,7 +51,7 @@ export function estReveille(e: EtatAppel): boolean {
   return e.statut === "completed" && e.duree >= DUREE_REVEILLE_S && !(e.reponduPar ?? "").startsWith("machine") && e.reponduPar !== "fax";
 }
 
-export type ModeReveil = "mac" | "appel" | "les-deux";
+export type ModeReveil = "aucun" | "mac" | "appel" | "les-deux";
 
 /** En mode « les-deux », l'appel ne part qu'à la 3e tentative : le Mac a eu 4 minutes pour te réveiller. */
 const ESSAI_DU_PREMIER_APPEL = 3;
@@ -107,12 +107,12 @@ export class Reveil extends EventEmitter {
 
   /** Max te réveille sur le Mac. */
   get macActif(): boolean {
-    return this.mode !== "appel";
+    return this.mode === "mac" || this.mode === "les-deux";
   }
 
   /** Max t'appelle sur ton téléphone (il faut ton numéro et Twilio). */
   get appelActif(): boolean {
-    return this.mode !== "mac" && !!this.o.telephone && !!this.o.appelleur;
+    return (this.mode === "appel" || this.mode === "les-deux") && !!this.o.telephone && !!this.o.appelleur;
   }
 
   get configure(): boolean {
@@ -213,7 +213,8 @@ export class Reveil extends EventEmitter {
 
   vue(): ReveilVue {
     const p = this.prochain();
-    return { configure: this.configure, mode: this.mode, heure: this.lire().heure, prochain: p ? p.toISOString() : null, enCours: !!this.enCours };
+    // sans réveil actif, pas de « prochain réveil » à l'écran
+    return { configure: this.configure, mode: this.mode, heure: this.lire().heure, prochain: p && this.configure ? p.toISOString() : null, enCours: !!this.enCours };
   }
 
   /** Pour Max. */

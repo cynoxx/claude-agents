@@ -318,7 +318,7 @@ export interface ReveilVue {
   /** Le réveil est prêt (sur le Mac, ou par appel avec ton numéro et Twilio). */
   configure: boolean;
   /** Max te réveille sur le Mac, par appel, ou les deux. */
-  mode: "mac" | "appel" | "les-deux";
+  mode: "aucun" | "mac" | "appel" | "les-deux";
   /** L'heure habituelle (« 07:00 »). */
   heure: string;
   /** Le prochain appel (ISO), ou null. */

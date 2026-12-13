@@ -12,12 +12,14 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 const DUREE_MS = 30_000;
 /** Après une reconnaissance ratée, le guet reprend au bout de 15 secondes. */
 const PAUSE_GUET_MS = 15_000;
-const PREF_GUET = "max-guet";
+// nouvelle clé : le guet repart coupé chez tout le monde (il ouvrait Max et le faisait parler dès qu'un visage passait)
+const PREF_GUET = "max-guet-actif";
+/** Le guet est coupé tant que Johan ne l'a pas allumé lui-même (bouton 👁). */
 const lirePref = (cle: string) => {
   try {
-    return localStorage.getItem(cle) !== "non";
+    return localStorage.getItem(cle) === "oui";
   } catch {
-    return true;
+    return false;
   }
 };
 const DEMANDE_RECENTE_MS = 60_000;

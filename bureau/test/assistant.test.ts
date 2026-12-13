@@ -146,11 +146,35 @@ function creer(o: Partial<OptionsAssistant> = {}) {
     suiteMs: 300,
     veilleMs: 60_000,
     dispos: { oreille: { ok: true }, bouche: { ok: true } },
+    // les tests d'annonces supposent la parole spontanée ; le mode silencieux (par défaut chez Johan) a ses propres tests
+    spontane: true,
     ...o,
   });
 }
 beforeEach(() => creer());
 afterEach(() => a.veille());
+
+describe("Assistant — silencieux (il ne parle que quand on lui parle)", () => {
+  it("un rappel, une relance ou une fin de session s'affichent sans le réveiller ni le faire parler", () => {
+    creer({ spontane: false });
+    a.rappeler("Bois de l'eau.");
+    a.demander("On lance une session ?", "Il répond à la relance.");
+    expect(a.vue().etat).toBe("veille");
+    expect(bouche.dites).toEqual([]);
+    expect(a.vue().messages.map((m) => [m.de, m.texte])).toEqual([
+      ["bureau", "🔔 Bois de l'eau."],
+      ["bureau", "🔔 On lance une session ?"],
+    ]);
+  });
+
+  it("éveillé, il n'annonce pas non plus une nouvelle de lui-même : il la garde pour le prochain échange", () => {
+    creer({ spontane: false });
+    a.reveiller(false);
+    a.rappeler("Pause dans 5 minutes.");
+    expect(bouche.dites).toEqual([]);
+    expect(cerveaux.every((c) => c.recus.length === 0)).toBe(true);
+  });
+});
 
 describe("Assistant — réveil", () => {
   it("dort au départ", () => {

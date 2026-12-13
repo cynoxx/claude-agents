@@ -69,6 +69,8 @@ export interface OptionsAssistant {
   veilleMs: number;
   /** Annoncer à voix haute chaque créneau de l'emploi du temps (sinon, il s'affiche seulement). */
   annoncesCreneaux?: boolean;
+  /** Max parle de lui-même (rappels, relances, fins de session, missions). Faux : tout s'affiche à l'écran, sans le réveiller ni parler. */
+  spontane?: boolean;
   dispos: { oreille: Dispo; bouche: Dispo };
   coach?: CoachLike;
   /** Le fichier moi.md. */
@@ -535,6 +537,7 @@ export class Assistant extends EventEmitter implements AssistantApi {
 
   /** Un rappel dit tel quel (en se réveillant s'il dormait). */
   rappeler(texte: string): void {
+    if (!this.o.spontane) return this.afficherSeulement(`🔔 ${texte}`);
     if (this.etat === "veille") this.reveiller(false);
     this.noter("max", `🔔 ${texte}`);
     this.parler(texte);
@@ -712,6 +715,11 @@ export class Assistant extends EventEmitter implements AssistantApi {
     const avant = this.phases.get(m.nom);
     this.phases.set(m.nom, m.phase);
     if (avant === undefined || avant === m.phase || this.etat === "veille") return;
+    if (!this.o.spontane) {
+      const fin = { termine: `✅ Mission terminée : ${m.titre}`, pause: `💤 Mission en pause : ${m.titre}`, echec: `❌ Mission échouée : ${m.titre}` } as Record<string, string>;
+      if (fin[m.phase]) this.afficherSeulement(fin[m.phase]);
+      return;
+    }
     if (m.phase === "termine") {
       const resume = m.resultat ? extraireResume(m.resultat, 1500) : "";
       this.envoyer(
@@ -734,7 +742,7 @@ export class Assistant extends EventEmitter implements AssistantApi {
   /** Début d'un créneau de l'emploi du temps : Max l'annonce (et se réveille pour ça, sauf s'il est verrouillé). */
   private debutCreneau(c: Creneau): void {
     // par défaut, un créneau s'affiche sans parler (Max ne parle pas pour rien)
-    if (!this.o.annoncesCreneaux || this.o.verrou?.verrouille) {
+    if (!this.o.annoncesCreneaux || !this.o.spontane || this.o.verrou?.verrouille) {
       this.noter("bureau", `🗓 ${c.debut} · ${c.titre}`);
       return;
     }
@@ -747,6 +755,7 @@ export class Assistant extends EventEmitter implements AssistantApi {
 
   /** Une session fait atteindre la limite du jour de son pôle (le business) : Max le dit, sans rien arrêter. */
   private limitePole(l: LimitePole): void {
+    if (!this.o.spontane) return this.afficherSeulement(`⏳ Limite ${l.pole} atteinte (${dureeParlee(l.limite)})`);
     if (this.o.verrou?.verrouille) {
       const phrase = `Ça fait ${dureeParlee(l.limite)} de ${l.pole} aujourd'hui : c'est ta limite.`;
       this.noter("max", phrase);
@@ -762,6 +771,7 @@ export class Assistant extends EventEmitter implements AssistantApi {
 
   /** Fin d'une session ou d'une pause : Max se réveille s'il dormait et l'annonce. */
   private finMinuteur(f: FinMinuteur): void {
+    if (!this.o.spontane) return this.afficherSeulement(f.type === "travail" ? `⏱ Session terminée : ${f.sujet} (${dureeParlee(f.minutes)}) · aujourd'hui ${dureeParlee(f.aujourdhui)}` : "☕ Pause terminée");
     if (this.o.verrou?.verrouille) {
       const phrase =
         f.type === "travail"
@@ -780,6 +790,12 @@ export class Assistant extends EventEmitter implements AssistantApi {
     } else {
       this.envoyer("[Bureau] La pause est finie. Propose-lui en une phrase de reprendre avec une nouvelle session.", { de: "bureau", texte: "☕ Pause terminée" });
     }
+  }
+
+  /** Sans parole spontanée : la nouvelle s'affiche à l'écran, Max ne se réveille pas et ne dit rien ; il la connaît au prochain échange. */
+  private afficherSeulement(texte: string): void {
+    this.noter("bureau", texte);
+    this.informer(texte);
   }
 
   private noter(de: MessageConversation["de"], texte: string): void {

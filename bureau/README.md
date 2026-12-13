@@ -199,6 +199,10 @@ Les séances sont gardées dans `~/Documents/Bureau/sport/seances.jsonl`, ta sem
 
 **Tu n'as rien à faire** : au démarrage, le Bureau cherche tout seul ton mp3 par son nom (par défaut « bella ciao ») dans Téléchargements, Bureau, Musique et Documents, puis avec Spotlight, et le range dans `~/Documents/Bureau/musique/max.mp3`. Il te le dit dans le Terminal (« 🎵 Musique de Max : trouvée… »), et l'intro affiche « Musique : EN LIGNE ». Pour **changer de musique** : `npm run musique -- bella` (un mot de son nom, ou le chemin du mp3) : elle remplace l'ancienne. Pour une autre musique, change le mot cherché : `"musique": { "recherche": "mon-morceau" }`, ou mets ton MP3 à la main dans ce dossier. La même musique sert de fond à l'appel du réveil. Pour couper l'intro : `"musique": { "intro": false }` dans `bureau.config.json`.
 
+### Max ne parle que quand tu lui parles
+
+Par défaut, Max ne s'ouvre pas et ne parle pas tout seul : pas de réveil le matin, pas de rappel ni de relance à voix haute, pas d'annonce de fin de session ou de mission. Ces nouvelles s'affichent sur son écran, et il les connaît au prochain échange. Pour qu'il reparle de lui-même : `"voix": { "spontane": true }` dans `bureau.config.json`. Pour remettre le réveil sur le Mac : `"reveil": { "mode": "mac" }`.
+
 ### Le réveil : Max te réveille
 
 Le matin, **Max te réveille sur le Mac**, gratuitement : sa voix sur ta musique (« Debout ! Il est 7 heures. Plus que 48 jours avant l'examen. Aujourd'hui, séance Jambes… »), **de plus en plus fort** (le volume du Mac monte de 60 à 100), toutes les 2 minutes, pendant 20 minutes au plus. Un grand écran « ⏰ Debout ! » s'affiche.
@@ -454,7 +458,7 @@ Max peut ne se réveiller **que pour toi** : il te reconnaît à la caméra du M
 - Dis **« Dis Siri, Max au rapport »** : la page s'ouvre, la caméra s'allume toute seule. Regarde-la et **tourne doucement la tête à gauche puis à droite**. Max te reconnaît et te dit « Salut ! ». Tu peux aussi cliquer sur **📷 Me reconnaître**.
 - **L'entrée façon film** : pendant la reconnaissance, l'écran entier devient un scanner. Ta caméra en fond, teintée de bleu, le **maillage de ton visage** (68 points) qui te suit en direct, des crochets de visée qui se resserrent sur toi, une ligne de scan, les données d'identification et un anneau de progression. Reconnu : **« ACCÈS AUTORISÉ — BIENVENUE »**, ton visage se dissout en particules dorées qui s'envolent vers Max, ta musique démarre et le QG s'ouvre. Pas reconnu : « ACCÈS REFUSÉ » en rouge, et le scan reprend.
 - La caméra ne s'allume que pendant la vérification (30 secondes au plus) et s'éteint aussitôt après.
-- **👁 Max te guette** (bouton sur l'écran verrouillé, activé par défaut) : quand la page est ouverte et verrouillée, Max jette un œil à la caméra moins de deux fois par seconde, en toute petite image. Dès qu'il voit un visage, il lance la reconnaissance tout seul : tu t'assieds devant le Mac et il te dit « Salut ! » sans que tu touches à rien. Rien n'est enregistré ni envoyé ; il arrête de guetter si la fenêtre est cachée ou si tu recliques sur 👁.
+- **👁 Max te guette** (bouton sur l'écran verrouillé, **coupé par défaut** : clique sur 👁 pour l'allumer) : quand la page est ouverte et verrouillée, Max jette un œil à la caméra moins de deux fois par seconde, en toute petite image. Dès qu'il voit un visage, il lance la reconnaissance tout seul : tu t'assieds devant le Mac et il te dit « Salut ! » sans que tu touches à rien. Rien n'est enregistré ni envoyé ; il arrête de guetter si la fenêtre est cachée ou si tu recliques sur 👁.
 - Le bouton **🔐 Visage** permet aussi de **verrouiller tout de suite**, de **réenregistrer** ton visage ou de **l'effacer** (Max n'est alors plus verrouillé).
 
 **Pourquoi tourner la tête ?** Une photo de toi ne peut pas le faire : même tenue de biais, une photo garde les mêmes proportions, alors qu'un vrai visage qui tourne les change. C'est ce que Max vérifie.

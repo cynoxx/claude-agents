@@ -46,6 +46,7 @@ Avant de pousser : `npm run typecheck && npm test`. Une page cassée ne se voit 
 
 - Tuer le serveur de démo : `kill $(pgrep -f "tsx server/index")` dans une commande **à part** (un `pkill -f` dans une commande composée tue le shell).
 - Les animations (œil, intro) doivent rester fluides : pas de flou ni de gros calculs à chaque image ; préparer dans des toiles à part.
+- **Max ne parle que quand on lui parle** (`voix.spontane: false`, réveil `mode: "aucun"`, guet caméra coupé) : Johan s'est plaint qu'il s'ouvrait et parlait tout seul. Ne réactive rien de spontané sans qu'il le demande.
 - Les claquements de mains ont été retirés (ils se déclenchaient tout seuls) : ne les remets pas sans que Johan le demande. `npm run claque-desinstaller` enlève l'ancienne app « Max Oreille » d'un Mac.
 
 ## Git

@@ -52,6 +52,7 @@ describe("loadConfig", () => {
       phraseSiri: "Max au rapport",
       suiteSecondes: 30,
       annoncesCreneaux: false,
+      spontane: false,
       veilleMinutes: 30,
     });
   });

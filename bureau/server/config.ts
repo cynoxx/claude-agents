@@ -52,6 +52,8 @@ export interface VoixConfig {
   suiteSecondes: number;
   /** Annoncer à voix haute chaque créneau de l'emploi du temps (false : il s'affiche seulement). */
   annoncesCreneaux: boolean;
+  /** Max parle de lui-même (rappels, relances, fins de session, missions). Coupé par défaut : il ne parle que quand on lui parle. */
+  spontane: boolean;
   veilleMinutes: number;
 }
 
@@ -121,7 +123,7 @@ export interface StudioConfig {
 
 export interface ReveilConfig {
   /** « mac » : Max te réveille sur le Mac (gratuit) ; « appel » : il t'appelle (Twilio) ; « les-deux » : le Mac, puis l'appel. */
-  mode: "mac" | "appel" | "les-deux";
+  mode: "aucun" | "mac" | "appel" | "les-deux";
   /** Ton numéro, au format international (+33612345678) ; null = pas de réveil par appel. */
   telephone: string | null;
   /** L'heure habituelle ; Max la change avec toi le soir. */
@@ -172,6 +174,7 @@ export const DEFAULT_CONFIG: BureauConfig = {
     phraseSiri: "Max au rapport",
     suiteSecondes: 30,
     annoncesCreneaux: false,
+    spontane: false,
     veilleMinutes: 30,
   },
   conseillers: CONSEILLERS_DEFAUT,
@@ -202,7 +205,8 @@ export const DEFAULT_CONFIG: BureauConfig = {
       { id: "fruit-tv", nom: "Fruit TV", type: "clips", horaires: { tiktok: "18:00" }, legende: "{titre}\n#fruittv #clip #pourtoi" },
     ],
   },
-  reveil: { mode: "mac", telephone: null, heure: "07:00", rappelMinutes: 5, essais: 4, voixTwilio: "Polly.Remi-Neural", twilio: { compte: "", jeton: "", numero: "", cle: "" } },
+  // pas de réveil par défaut : Johan a déjà le sien (le Mac ne s'ouvre plus tout seul le matin)
+  reveil: { mode: "aucun", telephone: null, heure: "07:00", rappelMinutes: 5, essais: 4, voixTwilio: "Polly.Remi-Neural", twilio: { compte: "", jeton: "", numero: "", cle: "" } },
 };
 
 export function expandHome(p: string): string {

@@ -151,6 +151,7 @@ const assistant = new Assistant({
   motCle: config.voix.motCle,
   suiteMs: config.voix.suiteSecondes * 1000,
   annoncesCreneaux: config.voix.annoncesCreneaux,
+  spontane: config.voix.spontane,
   veilleMs: config.voix.veilleMinutes * 60_000,
   dispos: { oreille: dispoOreille, bouche: dispoBouche },
   ecoute: { mode: config.voix.ecoute, pauseFinMs: config.voix.pauseFinMs },
